@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Bare-command entry point: Claude Code then shows "antigravity-rescue" for the running call instead of "node".
+# Not plain "antigravity": an Antigravity install may put its own launcher with that name on PATH.
+AGY_COMPANION_CMD=antigravity-rescue exec node "$(dirname "$0")/../scripts/agy-companion.mjs" "$@"

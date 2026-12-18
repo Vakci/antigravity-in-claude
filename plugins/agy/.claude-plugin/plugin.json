@@ -1,0 +1,10 @@
+{
+  "name": "agy",
+  "version": "0.1.0",
+  "description": "Hand tasks and reviews from Claude Code to Google Antigravity (agy CLI).",
+  "author": {
+    "name": "Vakci"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/Vakci/antigravity-in-claude"
+}
