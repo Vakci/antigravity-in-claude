@@ -240,7 +240,10 @@ async function runTask(opts, task) {
 
     const seconds = Math.round((Date.now() - started) / 1000);
     const mode = opts.write ? "write" : "read-only copy";
-    console.log((result.response || "").trim() || "(agy gave an empty answer)");
+    const answer = (result.response || "").trim();
+    if (answer) console.log(answer);
+    if (result.error) console.log(`agy error: ${result.error}`); // e.g. an unknown --model, with agy's list of valid ones
+    if (!answer && !result.error) console.log("(agy gave an empty answer)");
     console.log(`\n---\nagy · ${result.status} · ${mode} · ${seconds}s · conversation ${result.conversation_id ?? "unknown"}`);
     if (result.denied_actions?.length) {
       const names = result.denied_actions.map((denied) => denied.display_name || denied.action).join(", ");
