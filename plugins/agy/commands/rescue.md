@@ -1,5 +1,5 @@
 ---
-description: Hand an investigation, a fix or a review to Google Antigravity (agy CLI) through the agy rescue subagent
+description: Hand an investigation, a fix or a review to Google Antigravity (agy CLI) through the agy rescue subagent. Read-only runs need a git repository; --resume continues this repository's last agy conversation
 argument-hint: "[--background|--wait] [--read-only|--write] [--resume|--fresh] [--model <id>] [--effort <none|low|medium|high|xhigh|max>] [what agy should investigate, fix, review or continue]"
 allowed-tools: Agent, AskUserQuestion
 ---
@@ -24,5 +24,7 @@ Operating rules:
 - Do not paraphrase, summarize or rewrite agy's output, and do not add commentary before or after it.
 - Do not ask the subagent to inspect files, monitor progress or do follow-up work of its own.
 - Without `--write`, and for requests that only ask for review, diagnosis or research, agy runs in a disposable copy of the repository: it sees the uncommitted changes but cannot change the real files.
+- A read-only run needs a git repository, because the disposable copy is a clone of it. Outside a repository the script says so; do not switch to `--write` on your own, ask the user.
+- `--resume` continues the last agy conversation of the current repository; every repository has its own. When none is recorded the script says so; ask the user whether to run the task as a new conversation.
 - If the output says the `agy` command was not found, tell the user to install the Antigravity CLI and run `agy login`.
 - If the user did not supply a request, ask what agy should investigate, fix or review.

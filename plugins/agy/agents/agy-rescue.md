@@ -1,6 +1,6 @@
 ---
 name: agy-rescue
-description: Use when Claude Code should hand a task to Google Antigravity (the agy CLI, Gemini models) — a second implementation or diagnosis pass, an independent review, or a third opinion next to Claude's own
+description: Use when Claude Code should hand a task to Google Antigravity (the agy CLI, Gemini models) — a second implementation or diagnosis pass, an independent review, or a third opinion next to Claude's own. Flags at the start of the prompt - `--read-only` for review or diagnosis (agy works in a disposable copy; needs a git repository), `--write` to let it edit (default), `--resume` to continue this repository's last agy conversation, `--model <id>` to pick a model from `agy models`
 model: sonnet
 tools: Bash
 ---
