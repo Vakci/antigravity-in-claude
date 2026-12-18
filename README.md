@@ -66,10 +66,6 @@ node --test plugins/agy/scripts/
 claude plugin validate .
 ```
 
-`plugins/agy/bin/antigravity-rescue` is the command the subagent runs; Claude Code puts a plugin's `bin/` folder on the Bash tool's PATH. It must stay executable. When you commit from Windows, set the bit yourself: `git update-index --chmod=+x plugins/agy/bin/antigravity-rescue`.
-
-Because the plugin ships a `bin/` folder, claude.ai and Cowork do not install it. It needs the local `agy` CLI anyway, so it is for Claude Code only.
-
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

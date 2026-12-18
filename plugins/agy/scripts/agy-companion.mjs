@@ -317,7 +317,7 @@ async function waitForJob(id, maxWait) {
     }
     if (Date.now() >= deadline) {
       const minutes = Math.round((Date.now() - readJson(path.join(dir, "job.json")).started) / 60000);
-      console.log(`${RUNNING_MARK} ${id} · agy is still working (${minutes} min so far). Keep waiting with: ${process.env.AGY_COMPANION_CMD || `node "${SCRIPT}"`} wait ${id}`);
+      console.log(`${RUNNING_MARK} ${id} · agy is still working (${minutes} min so far). Keep waiting with: node "${SCRIPT}" wait ${id}`);
       return 0;
     }
     await new Promise((resolve) => setTimeout(resolve, 1000));
