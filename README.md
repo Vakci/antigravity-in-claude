@@ -25,7 +25,7 @@ Restart Claude Code afterwards so the command and the subagent load.
 /agy:rescue the cart total is wrong when a coupon and free shipping combine; find the cause and fix it
 /agy:rescue --read-only review the changes on this branch against main and list real bugs only
 /agy:rescue --resume apply the second fix you proposed
-/agy:rescue --background --model <model id> --effort high port the importer to the new API
+/agy:rescue --background --model neon --effort high port the importer to the new API
 ```
 
 Claude can also call the `agy:agy-rescue` subagent on its own when it wants a second opinion.
@@ -36,8 +36,8 @@ Claude can also call the `agy:agy-rescue` subagent on its own when it wants a se
 | --- | --- |
 | `--write` / `--read-only` | Let agy change files, or keep it away from them. The subagent picks `--write` unless the request is a review, a diagnosis or research. |
 | `--resume` / `--fresh` | Continue the last agy conversation for this repository, or start a new one. |
-| `--model <id>` | A model from `agy models`. Left to agy's default when not given. |
-| `--effort <level>` | `none`, `low`, `medium`, `high`, `xhigh` or `max`. |
+| `--model <name>` | `neon`, `carbon`, `hydrogen` or `helium`, or an id from `agy models`. Left to agy's default when not given. |
+| `--effort <level>` | `none`, `low`, `medium`, `high`, `xhigh` or `max`; not every model has every level. Do not combine it with a model id that already ends in a level, such as `gemini-4-neon-low`: agy refuses the pair. |
 | `--background` / `--wait` | Run the subagent in the background or wait for it. |
 
 ## How read-only works

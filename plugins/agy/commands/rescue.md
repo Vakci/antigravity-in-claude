@@ -1,6 +1,6 @@
 ---
 description: Hand an investigation, a fix or a review to Google Antigravity (agy CLI) through the agy rescue subagent. Read-only runs need a git repository; --resume continues this repository's last agy conversation
-argument-hint: "[--background|--wait] [--read-only|--write] [--resume|--fresh] [--model <id>] [--effort <none|low|medium|high|xhigh|max>] [what agy should investigate, fix, review or continue]"
+argument-hint: "[--background|--wait] [--read-only|--write] [--resume|--fresh] [--model <neon|carbon|hydrogen|helium|id>] [--effort <none|low|medium|high|xhigh|max>] [what agy should investigate, fix, review or continue]"
 allowed-tools: Agent, AskUserQuestion
 ---
 

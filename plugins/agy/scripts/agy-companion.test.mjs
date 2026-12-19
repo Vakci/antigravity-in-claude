@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { extractResult, parseArgs } from "./agy-companion.mjs";
+import { extractResult, parseArgs, resolveModel } from "./agy-companion.mjs";
 
 test("flags before the prompt are options, everything after the first word is prompt", () => {
   const opts = parseArgs(["--write", "--model", "m1", "explain", "what", "--model", "and", "--weird", "do"]);
@@ -29,4 +29,11 @@ test("the result is the last JSON line, past agy's warnings", () => {
   const stdout = 'jetski: no output produced\n{"note":"x"}\n{"conversation_id":"c1","status":"SUCCESS","response":"hi\\n"}\n';
   assert.equal(extractResult(stdout).conversation_id, "c1");
   assert.equal(extractResult("nothing here"), null);
+});
+
+test("short model names map to agy family ids, anything else passes through", () => {
+  assert.equal(resolveModel("neon"), "gemini-4-neon");
+  assert.equal(resolveModel("Helium"), "gemini-helium");
+  assert.equal(resolveModel("gemini-4-neon-low"), "gemini-4-neon-low");
+  assert.equal(resolveModel("constructor"), "constructor");
 });

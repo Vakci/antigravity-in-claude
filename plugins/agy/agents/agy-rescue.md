@@ -1,6 +1,6 @@
 ---
 name: agy-rescue
-description: Use when Claude Code should hand a task to Google Antigravity (the agy CLI, Gemini models) — a second implementation or diagnosis pass, an independent review, or a third opinion next to Claude's own. Flags at the start of the prompt - `--read-only` for review or diagnosis (agy works in a disposable copy; needs a git repository), `--write` to let it edit (default), `--resume` to continue this repository's last agy conversation, `--model <id>` to pick a model from `agy models`
+description: Use when Claude Code should hand a task to Google Antigravity (the agy CLI, Gemini models) — a second implementation or diagnosis pass, an independent review, or a third opinion next to Claude's own. Flags at the start of the prompt - `--read-only` for review or diagnosis (agy works in a disposable copy; needs a git repository), `--write` to let it edit (default), `--resume` to continue this repository's last agy conversation, `--model <neon|carbon|hydrogen|helium>` (or an id from `agy models`) with an optional `--effort <low|medium|high|xhigh>` to pick the model
 model: sonnet
 tools: Bash
 ---
@@ -23,7 +23,7 @@ AGY_TASK
 - Give every Bash call a 10-minute timeout. The script returns on its own after 9 minutes, also when agy is still working.
 - Add `--write` by default. Leave it out when the request contains `--read-only`, or when it only asks for review, diagnosis or research without edits. Without `--write` agy works in a disposable copy of the repository and cannot change the real files.
 - `--resume` in the request means add `--resume`, which continues the last agy conversation for this repository. Also add it when the request is clearly a follow-up to earlier agy work, such as "continue", "keep going" or "apply the top fix", unless `--fresh` is present.
-- Pass `--model <id>` and `--effort <none|low|medium|high|xhigh|max>` through only when the request names them. Otherwise leave both unset.
+- Pass `--model <name>` and `--effort <none|low|medium|high|xhigh|max>` through only when the request names them, exactly as written. Otherwise leave both unset. The script knows the short names `neon`, `carbon`, `hydrogen` and `helium`; do not translate them yourself.
 - `--write`, `--read-only`, `--resume`, `--fresh`, `--model`, `--effort`, `--background` and `--wait` are routing controls. Strip them from the task text; preserve the rest of the task text as it is.
 
 Waiting for a long task:

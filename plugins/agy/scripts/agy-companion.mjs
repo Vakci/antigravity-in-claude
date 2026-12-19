@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const SCRIPT = fileURLToPath(import.meta.url);
 const USAGE = `Usage:
-  agy-companion.mjs task [--write] [--resume] [--model <id>] [--effort <level>] [--timeout <duration>] [--max-wait <seconds>] [prompt...]
+  agy-companion.mjs task [--write] [--resume] [--model <neon|carbon|hydrogen|helium|id>] [--effort <level>] [--timeout <duration>] [--max-wait <seconds>] [prompt...]
   agy-companion.mjs wait [--max-wait <seconds>] <job>
   agy-companion.mjs cancel [<job>]
 The prompt is read from stdin when no prompt words are given.
@@ -31,6 +31,18 @@ const READ_ONLY_NOTE =
   "[agy plugin] You are in a disposable copy of the repository; it includes the uncommitted changes. " +
   "Nothing you change here is kept, so do not fix things by editing: put every finding, suggested diff " +
   "and conclusion in your final answer.\n\n";
+
+// Short names for --model. agy takes a family id plus a separate --effort; any other value passes through unchanged.
+const MODEL_ALIASES = new Map([
+  ["neon", "gemini-4-neon"],
+  ["carbon", "gemini-4-carbon"],
+  ["hydrogen", "gemini-4-hydrogen"],
+  ["helium", "gemini-helium"],
+]);
+
+export function resolveModel(model) {
+  return MODEL_ALIASES.get(model.toLowerCase()) ?? model;
+}
 
 export function parseArgs(argv) {
   const opts = { write: false, resume: false, model: null, effort: null, timeout: null, maxWait: null, words: [] };
@@ -214,7 +226,7 @@ async function runTask(opts, task) {
     }
 
     const args = ["--mode", "auto", "--output-format", "json"];
-    if (opts.model) args.push("--model", opts.model);
+    if (opts.model) args.push("--model", resolveModel(opts.model));
     if (opts.effort) args.push("--effort", opts.effort);
     if (opts.timeout) args.push("--print-timeout", opts.timeout);
     if (conversation) args.push("--conversation", conversation);
